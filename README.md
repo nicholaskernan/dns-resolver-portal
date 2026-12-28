@@ -6,7 +6,7 @@ This work was supported by NSF through grant CNS-2219736.
 
 ## Background
 
-This project is the work described in Nicholas Kernan's M.S. thesis, "A Large Scale Assessment of DNS Resolution Services" (Case Western Reserve University, 2023, advised by Michael Rabinovich). It is a follow-up to R. Al-Dalky and M. Rabinovich, "Revisiting Comparative Performance of DNS Resolvers in the IPv6 and ECS Era" (2020), which measured from 200 RIPE Atlas probes and found that in some regions the choice of resolver could change DNS latency by an order of magnitude. Later results appear in N. Kernan, J. Li, R. Al-Dalky and M. Rabinovich, "Public DNS Resolvers Meet Content Delivery Networks: A Performance Assessment of the Interplay" (arXiv:2502.05763, 2025).
+This project is the work described in Nicholas Kernan's M.S. thesis, "A Large Scale Assessment of DNS Resolution Services" (Case Western Reserve University, 2023, advised by Michael Rabinovich). A copy is in [`docs/`](docs/Kernan_2023_Large_Scale_Assessment_of_DNS_Resolution_Services.pdf), and it is published in the OhioLINK ETD Center under accession number case1680907369308102 ([PDF](https://etd.ohiolink.edu/acprod/odb_etd/ws/send_file/send?accession=case1680907369308102&disposition=inline)). It is a follow-up to R. Al-Dalky and M. Rabinovich, "Revisiting Comparative Performance of DNS Resolvers in the IPv6 and ECS Era" (2020), which measured from 200 RIPE Atlas probes and found that in some regions the choice of resolver could change DNS latency by an order of magnitude. Later results appear in N. Kernan, J. Li, R. Al-Dalky and M. Rabinovich, "Public DNS Resolvers Meet Content Delivery Networks: A Performance Assessment of the Interplay" (arXiv:2502.05763, 2025).
 
 The work had two parts:
 
@@ -25,6 +25,7 @@ The work had two parts:
 | `analysis/` | Jupyter notebooks used to analyze the total measurement for the thesis (outputs cleared). |
 | `portal/` | The web front end: `index.html` (map and graph picker) and the Netlify functions in `functions/` that serve months, probe status and graph images. `github_script.sh` and `trim_folders.py` published each month's data to the live site. To run the page yourself, replace `YOUR_GOOGLE_MAPS_API_KEY` in `index.html` with your own Google Maps JavaScript API key. The live site is deployed from https://github.com/nicholaskernan/netlify-site, which also holds the pre-rendered graph images. |
 | `data/` | The raw data as two zip files, with a README describing them. |
+| `docs/` | The thesis describing the project. |
 
 ## Running the pipeline
 
@@ -35,3 +36,7 @@ Put a RIPE Atlas API key in `atlas_key.txt` in the repository root. For status e
 ## Data
 
 See `data/README.md`. The raw monthly results, per-probe summaries and RIPE Atlas measurement ids are in `data/monthly_measurements.zip`, and the January 2022 total measurement is in `data/total_measurement_2022.zip`.
+
+## Citation
+
+N. Kernan, "A Large Scale Assessment of DNS Resolution Services," M.S. thesis, Department of Computer and Data Sciences, Case Western Reserve University, Cleveland, OH, 2023. OhioLINK ETD Center, accession number case1680907369308102.

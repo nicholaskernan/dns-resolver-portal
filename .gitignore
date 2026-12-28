@@ -1,0 +1,8 @@
+atlas_key.txt
+email_password.txt
+.ipynb_checkpoints
+.DS_Store
+__pycache__
+venv
+node_modules
+.netlify

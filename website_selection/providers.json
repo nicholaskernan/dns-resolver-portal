@@ -1,0 +1,58 @@
+{
+    "akamai": {
+        "desired_count" : 200,
+        "verified_count" : 50,
+        "suffixes" : [
+            ".akamaitechnologies.fr",
+            ".edgekey.net",
+            ".akamai.net",
+            ".akamaized.net",
+            ".akadns.net",
+            ".akamaiedge.net",
+            ".srip.net",
+            ".akamaihd.net",
+            ".edgesuite.net",
+            ".akamaitechnologies.com"
+        ]       
+    },
+        
+   
+    "cloudflare": { 
+        "desired_count" : 20,
+        "verified_count" : 5,
+        "suffixes" : [
+            ".cloudflare.net",
+            ".cloudflare.com"
+        ]
+    },
+    
+    "edgecast": {
+        "desired_count" : 20,
+        "verified_count" : 5,
+        "suffixes" : [
+            ".systemcdn.net",
+            ".v1cdn.net",
+            ".edgecastcdn.net",
+            ".v3cdn.net",
+            "edgecastcdn.net",
+            ".transactcdn.net",
+            ".wac.",
+            ".adn.",
+            ".v2cdn.net",
+            ".v5cdn.net",
+            ".v4cdn.net",
+            ".wpc."
+        ]
+    },
+    
+    "fastly": {
+        "desired_count" : 20,
+        "verified_count" : 5,
+        "suffixes" : [      
+            ".fastlylb.net",
+            ".nocookie.net",
+            ".fastly.net"
+        ]
+    }
+    
+}

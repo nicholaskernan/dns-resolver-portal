@@ -1,4 +1,4 @@
-# Runs the monthly measurement, analysis and graph steps on the measurement server.
+# Re-runs the result saving, analysis and graph steps for the current month, without new measurements.
 
 from datetime import datetime, timedelta
 import calendar

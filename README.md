@@ -4,20 +4,25 @@ This repo includes all the scripts that implement the web portal for the perform
 
 This work was supported by NSF through grant CNS-2219736.
 
-## How it works
+## Background
 
-Every month, a measurement server ran the pipeline in `measurement_pipeline/`. It used the RIPE Atlas platform to send DNS queries for CDN-hosted websites (Akamai, Cloudflare, Edgecast and Fastly) from about 400 probes around the world, through four public resolvers (Google, Cloudflare, OpenDNS, Quad9) and each probe's own ISP resolver, over IPv4 and IPv6. It then connected to the CDN edge server each resolver returned to measure the quality of the mapping. The results were summarized into latency distributions, drawn as graphs, and published to the portal.
+This project is the work described in Nicholas Kernan's M.S. thesis, "A Large Scale Assessment of DNS Resolution Services" (Case Western Reserve University, 2023, advised by Michael Rabinovich). It is a follow-up to R. Al-Dalky and M. Rabinovich, "Revisiting Comparative Performance of DNS Resolvers in the IPv6 and ECS Era" (2020), which measured from 200 RIPE Atlas probes and found that in some regions the choice of resolver could change DNS latency by an order of magnitude. Later results appear in N. Kernan, J. Li, R. Al-Dalky and M. Rabinovich, "Public DNS Resolvers Meet Content Delivery Networks: A Performance Assessment of the Interplay" (arXiv:2502.05763, 2025).
+
+The work had two parts:
+
+1. **Total measurement (January 2022).** A one-time measurement from 2056 RIPE Atlas probes in 97 countries, resolving 65 CDN-accelerated hostnames (50 Akamai, 5 each for Cloudflare, Edgecast and Fastly) through four public resolvers (Google, Cloudflare, OpenDNS, Quad9) and, for 494 probes, the probe's own ISP resolver, over IPv4 and IPv6. After each DNS answer, a TLS measurement to the returned edge server measured the quality of the CDN mapping.
+2. **Recurring measurement (from June 2022).** A smaller version run automatically on the 1st of each month from the 428 responsive ISP probes, with 10 Akamai sites and 5 sites for each other CDN. Each month the pipeline refreshes the probes' ISP resolvers, swaps out sites that stop resolving, runs the measurements, computes per-probe latencies and draws the graphs shown on the portal. June 2022 was a 100-probe trial and July 2022 failed because of a bug, so the portal starts in August 2022.
 
 ## Repository layout
 
 | Folder | What it does |
 | --- | --- |
-| `probe_selection/` | Picks a geographically and network-diverse set of RIPE Atlas probes (`diverse_probe_selection.py`) and the resulting probe lists. |
+| `probe_selection/` | Picks a geographically diverse set of RIPE Atlas probes with a greedy maximum-distance algorithm (`diverse_probe_selection.py`), and the resulting probe lists. A cleaned-up version is published at https://github.com/nicholaskernan/probe-filters. |
 | `website_selection/` | Finds popular websites served by each CDN (`cdnfinder.py`, `csv_trimmer.py`) and checks they support IPv6 and HTTPS (`website_validation/`). The Majestic Million list it starts from is available at https://majestic.com/reports/majestic-million. |
-| `isp_probes/` | Finds each probe's ISP resolvers and parses those measurements. |
-| `initial_study/` | The scripts for the first large measurement campaign in 2022 and for saving its DNS and TLS results. |
+| `isp_probes/` | Finds probes whose default resolvers are in the probe's own network ("ISP probes") by querying Akamai's whoami hostnames, and parses those results. |
+| `total_measurement/` | Scripts for the January 2022 total measurement: scheduling DNS and TLS measurements, filling in missing results, and saving them. |
 | `measurement_pipeline/` | The monthly pipeline. `complete_process.py` runs a whole month: refresh ISP resolvers (`isp_probes/`), schedule and collect DNS and TLS measurements (`repeat_measurement.py`, `save_results.py`, `cdn_setup.py`), compute per-probe averages (`get_cdf_data.py`) and draw the graphs shown on the portal (`make_cdfs.py`, `rerun_graphs.py`). `emails.py` sends status emails. |
-| `analysis/` | Jupyter notebooks used to analyze the results for the paper (outputs cleared). |
+| `analysis/` | Jupyter notebooks used to analyze the total measurement for the thesis (outputs cleared). |
 | `portal/` | The web front end: `index.html` (map and graph picker) and the Netlify functions in `functions/` that serve months, probe status and graph images. `github_script.sh` and `trim_folders.py` published each month's data to the live site. To run the page yourself, replace `YOUR_GOOGLE_MAPS_API_KEY` in `index.html` with your own Google Maps JavaScript API key. The live site is deployed from https://github.com/nicholaskernan/netlify-site, which also holds the pre-rendered graph images. |
 | `data/` | The raw data as two zip files, with a README describing them. |
 
@@ -29,4 +34,4 @@ Put a RIPE Atlas API key in `atlas_key.txt` in the repository root. For status e
 
 ## Data
 
-See `data/README.md`. The raw monthly results, per-probe summaries and RIPE Atlas measurement ids are in `data/monthly_measurements.zip`, and the 2022 study's results are in `data/initial_study_2022.zip`.
+See `data/README.md`. The raw monthly results, per-probe summaries and RIPE Atlas measurement ids are in `data/monthly_measurements.zip`, and the January 2022 total measurement is in `data/total_measurement_2022.zip`.

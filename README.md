@@ -11,7 +11,7 @@ This project is the work described in Nicholas Kernan's M.S. thesis, "A Large Sc
 The work had two parts:
 
 1. **Total measurement (January 2022).** A one-time measurement from 2056 RIPE Atlas probes in 97 countries, resolving 65 CDN-accelerated hostnames (50 Akamai, 5 each for Cloudflare, Edgecast and Fastly) through four public resolvers (Google, Cloudflare, OpenDNS, Quad9) and, for 494 probes, the probe's own ISP resolver, over IPv4 and IPv6. After each DNS answer, a TLS measurement to the returned edge server measured the quality of the CDN mapping.
-2. **Recurring measurement (from June 2022).** A smaller version run automatically on the 1st of each month from the 428 responsive ISP probes, with 10 Akamai sites and 5 sites for each other CDN. Each month the pipeline refreshes the probes' ISP resolvers, swaps out sites that stop resolving, runs the measurements, computes per-probe latencies and draws the graphs shown on the portal. June 2022 was a 100-probe trial and July 2022 failed because of a bug, so the portal starts in August 2022.
+2. **Recurring measurement (from June 2022).** A smaller version run automatically on the 1st of each month from the 428 responsive ISP probes, with 10 Akamai sites and 5 sites for each other CDN. Each month the pipeline refreshes the probes' ISP resolvers, runs the measurements, computes per-probe latencies and draws the graphs shown on the portal. A site that stops resolving was swapped for another of the same CDN before the next run, as happened in December 2022 and again in 2024. June 2022 was a 100-probe trial and July 2022 failed because of a bug, so the portal starts in August 2022.
 
 ## Repository layout
 
@@ -29,7 +29,7 @@ The work had two parts:
 
 ## Running the pipeline
 
-Requirements: Python 3 with `ripe.atlas.cousteau`, `ripe.atlas.sagan` and `matplotlib`.
+Requirements: Python 3 with `ripe.atlas.cousteau`, `ripe.atlas.sagan`, `dnspython` and `matplotlib` (and `requests` and `beautifulsoup4` for `website_selection/cdnfinder.py`).
 
 Put a RIPE Atlas API key in `atlas_key.txt` in the repository root. For status emails, set `SENDER_ADDRESS` and `NOTIFY_ADDRESS` and put the sender's app password in `email_password.txt`. Both files are ignored by git. Then run `python3 complete_process.py` from `measurement_pipeline/`.
 

@@ -7,12 +7,12 @@ The monthly recurring measurement behind the portal (thesis chapter 4). It ran u
 `complete_process.py` loops forever and, for the current month:
 
 1. From the 27th of each month, it refreshes the ISP resolvers of the 428 ISP probes in `isp_probes.txt` (`isp_probes/make_measurements.py`, then `isp_measurement_parser.py` and `isp_probe_finder.py`), in case probes changed resolvers. The next month's run uses this list.
-2. On the 1st, it runs `repeat_measurement.py`: DNS measurements (one cache-warming query and three measured ones) for each hostname in `websites.json` (10 Akamai sites and 5 each for Cloudflare, Edgecast and Fastly), each resolver and each probe, plus a TLS measurement to each edge server returned. Hostnames that stop resolving are swapped out automatically.
+2. On the 1st, it runs `repeat_measurement.py`: DNS measurements (one cache-warming query and three measured ones) for each hostname in `websites.json` (10 Akamai sites and 5 each for Cloudflare, Edgecast and Fastly), each resolver and each probe, plus a TLS measurement to each edge server returned. A hostname that stops resolving is swapped for another site on the same CDN; the script that did this ran on the measurement server and is not in this repository.
 3. A day after the measurements finish, it runs the analysis: `save_results.py` downloads the raw results, `cdn_setup.py` records which probes measured which sites successfully, `get_cdf_data.py` computes each probe's mean and median latencies per CDN, and `make_cdfs.py` draws the graphs for each region, IP version, CDN and measure.
 
 `rerun_graphs.py` repeats step 3 for the current month without new measurements. `emails.py` sends a status email at each step.
 
-The month's files go in a folder named after it, such as `November_2023/` (`msm_ids/`, `results/`, `analysis/`, `images/`, `next_isp_probes/`). The data in `../data/monthly_measurements.zip` has the same layout. Publishing each month to the portal was done by a separate script, see `../portal/`.
+The month's files go in a folder named after it, such as `November_2023/` (`msm_ids/`, `results/`, `analysis/`, `images/`, `next_isp_probes/`). The data in `../data/monthly_measurements.zip` has the same layout. Publishing each month to the portal was also done by a script on the measurement server, see `../portal/`.
 
 ## Files
 

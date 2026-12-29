@@ -18,17 +18,18 @@ The recurring monthly measurements (Chapter 4 of the thesis) from the 428 ISP pr
 - `next_isp_probes/`: the ISP resolver discovery run that picks probes and ISP resolvers for the following month.
 
 Months with full raw results: August-November 2022, March 2023, June-November 2023.
-December 2022 and December 2023 have measurement ids only.
+December 2022 and December 2023 have measurement ids only. Raw results for the other months (January-February and April-May 2023, and all of 2024) are not included.
 
 ### portal_data/
 
-The trimmed files the live portal reads, August 2022 to December 2024:
+The trimmed files the live portal reads, for every month from August 2022 to December 2024 except August and September 2024, which the portal does not have:
 - `months.json`: months shown on the portal.
 - `probe_coordinates.json`: continent, latitude and longitude of each RIPE Atlas probe used.
 - `<Month_Year>/probes_websites.json`: sites each probe measured successfully that month.
 - `<Month_Year>/isp_probes_and_resolvers.json`: each probe's ISP resolvers (IPv4 key `4`, IPv6 key `6`), with a flag for whether the resolver answered.
 
 The pre-rendered graph images are in https://github.com/nicholaskernan/netlify-site under `images/`.
+
 ## total_measurement_2022.zip
 
 Results of the one-time total measurement from January 2022 (Chapter 3 of the thesis): 2056 RIPE Atlas probes, 65 CDN-accelerated hostnames, four public resolvers plus the ISP resolver for 494 probes, IPv4 and IPv6.
